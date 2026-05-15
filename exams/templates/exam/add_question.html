@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Add Question to {{ exam.title }}</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <button type="submit">Add Question</button>
+</form>
+
+<a href="{% url 'exam_questions' exam.id %}">Back to Question</a>
+
+<script>
+  function toggleOptions() {
+    const typeSelect = document.getElementById('id_question_type');
+    const isMCQ = typeSelect.value === 'MCQ';
+
+    ['id_option_a', 'id_option_b', 'id_option_c', 'id_option_d', 'id_correct_option'].forEach(id => {
+      const field = document.getElementById(id).closest('p');
+      if (field) field.style.display = isMCQ ? 'block' : 'none';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    toggleOptions();
+    document.getElementById('id_question_type').addEventListener('change', toggleOptions);
+  });
+</script>
+{% endblock %}

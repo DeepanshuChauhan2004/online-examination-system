@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Are you sure you want to delete this question?</h2>
+  <p>{{ question.text }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'exam_questions' question.exam.id %}">Cancel</a>
+  </form>
+{% endblock %}

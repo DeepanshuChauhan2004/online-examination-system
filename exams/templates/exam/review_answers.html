@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Review Descriptive Answers - {{ exam.title }}</h2>
+
+  <form method="post" id="reviewForm">
+    {% csrf_token %}
+    {% if answers %}
+      <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Question</th>
+            <th>Answer</th>
+            <th>Marks Awarded</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ans in answers %}
+            <tr>
+              <td>{{ ans.student.username }}</td>
+              <td>{{ ans.question.text }}</td>
+              <td>{{ ans.answer_text }}</td>
+              <td>
+                {% if ans.is_checked %}
+                  {{ ans.marks_awarded }} / {{ ans.question.max_marks }}
+                {% else %}
+                  <input type="number" name="marks_{{ ans.id }}" step="0.5" min="0" max="{{ ans.question.max_marks }}" class="marks-input">
+                  <span>/ {{ ans.question.max_marks }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <br>
+      <button type="submit" id="submitButton">Submit Marks</button>
+    {% else %}
+      <p>No descriptive answers submitted yet.</p>
+    {% endif %}
+  </form>
+
+  <br>
+  <a href="{% url 'teacher_dashboard' %}">Back to Dashboard</a>
+
+  <script>
+    // Prevent form submission if there are empty required fields
+    document.getElementById('reviewForm').addEventListener('submit', function(event) {
+      let formValid = true;
+
+      // Check if all required fields (marks for descriptive questions) are filled
+      const inputs = document.querySelectorAll('.marks-input');
+      inputs.forEach(function(input) {
+        if (!input.value) {
+          formValid = false;
+          input.style.border = "2px solid red"; // Highlight empty fields
+        } else {
+          input.style.border = ""; // Reset border if value is provided
+        }
+      });
+
+      if (!formValid) {
+        event.preventDefault(); // Prevent form submission
+        alert('Please fill in all required marks fields before submitting.');
+      }
+    });
+  </script>
+{% endblock %}

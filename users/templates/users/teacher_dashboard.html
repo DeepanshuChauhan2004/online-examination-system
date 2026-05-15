@@ -1,0 +1,31 @@
+<!-- templates/users/teacher_dashboard.html -->
+
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Welcome, {{ user.username }} (Teacher)</h2>
+
+  <div style="margin-top: 20px;">
+    <a href="{% url 'create_exam' %}" class="btn btn-primary">➕ Create New Exam</a>
+  </div>
+
+  <div style="margin-top: 30px;">
+    <h4>Your Exams</h4>
+    {% if exams %}
+      <ul>
+        {% for exam in exams %}
+          <li>
+            <strong>{{ exam.title }}</strong> ({{ exam.time_limit }} mins)
+            <br>
+            <a href="{% url 'edit_exam' exam.id %}">✏️ Edit</a> |
+            <a href="{% url 'delete_exam' exam.id %}">❌ Delete</a> |
+            <a href="{% url 'exam_questions' exam.id %}">📄 View Questions</a> |
+            <a href="{% url 'add_question' exam.id %}">➕ Add Question</a>
+            <a href="{% url 'review_answers' exam.id %}">Review Answers</a> <!-- ✅ New Link -->
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>You haven't created any exams yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

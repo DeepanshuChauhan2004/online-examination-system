@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Your Exams</h2>
+  <a href="{% url 'create_exam' %}">Create New Exam</a>
+  <ul>
+    {% for exam in exams %}
+      <li>
+        <strong>{{ exam.title }}</strong> | Time Limit: {{ exam.time_limit }} mins | Total Marks: {{ exam.total_marks }}
+        <br>
+        <a href="{% url 'edit_exam' exam.id %}">Edit</a> |
+        <a href="{% url 'delete_exam' exam.id %}">Delete</a>
+        <a href="{% url 'exam_questions' exam.id %}">Manage Questions</a>
+
+      </li>
+    {% empty %}
+      <li>No exams available.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

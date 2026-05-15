@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<ul>
+  <li>Total Users: {{ total_users }}</li>
+  <li>Total Students: {{ total_students }}</li>
+  <li>Total Teachers: {{ total_teachers }}</li>
+  <li>Total Exams: {{ total_exams }}</li>
+</ul>
+<a href="{% url 'manage_users' %}">Manage Users</a>
+{% endblock %}

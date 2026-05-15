@@ -1,0 +1,71 @@
+<h2>Exam: {{ exam.title }}</h2>
+
+{% if exam.instructions %}
+  <div style="background-color: #f8f9fa; padding: 10px; border: 1px solid #ccc; margin-bottom: 15px;">
+    <strong>Instructions:</strong>
+    <p>{{ exam.instructions }}</p>
+  </div>
+{% endif %}
+
+{% if exam.time_limit %}
+  <p><strong>Time Limit:</strong> {{ exam.time_limit }} minutes</p>
+{% endif %}
+
+<!-- Countdown Timer -->
+<div>
+  <strong>Time Left:</strong> <span id="timer">{{ exam.time_limit }}:00</span>
+</div>
+
+<!-- ✅ Updated form with CSRF token and correct action -->
+<form id="examForm" method="post" action="{% url 'start_exam' exam.id %}">
+  {% csrf_token %}
+  
+  {% for question in questions %}
+    <div style="margin-bottom: 20px;">
+      <p><strong>{{ forloop.counter }}. {{ question.text }}</strong></p>
+
+      {% if question.question_type == "MCQ" %}
+        <label><input type="radio" name="question_{{ question.id }}" value="A"> {{ question.option_a }}</label><br>
+        <label><input type="radio" name="question_{{ question.id }}" value="B"> {{ question.option_b }}</label><br>
+        <label><input type="radio" name="question_{{ question.id }}" value="C"> {{ question.option_c }}</label><br>
+        <label><input type="radio" name="question_{{ question.id }}" value="D"> {{ question.option_d }}</label><br>
+      {% else %}
+        <textarea name="question_{{ question.id }}" rows="3" cols="70" placeholder="Write your answer here..."></textarea>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <button type="submit">Submit</button>
+</form>
+
+<!-- Countdown Script -->
+<script>
+  let minutes = {{ exam.time_limit }};
+  let seconds = 0;
+
+  const timerDisplay = document.getElementById("timer");
+  const form = document.getElementById("examForm");
+
+  function updateTimer() {
+    if (seconds === 0) {
+      if (minutes === 0) {
+        clearInterval(countdown);
+        alert("Time's up! Submitting your exam.");
+        setTimeout(() => {
+          form.submit(); // ✅ Safe auto-submit
+        }, 300); 
+        return;
+      }
+      minutes--;
+      seconds = 59;
+    } else {
+      seconds--;
+    }
+
+    const formattedMinutes = minutes.toString().padStart(2, '0');
+    const formattedSeconds = seconds.toString().padStart(2, '0');
+    timerDisplay.textContent = `${formattedMinutes}:${formattedSeconds}`;
+  }
+
+  const countdown = setInterval(updateTimer, 1000);
+</script>

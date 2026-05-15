@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Are you sure you want to delete the exam "{{ exam.title }}"?</h2>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'teacher_exams' %}">Cancel</a>  <!-- ✅ not exam_questions -->
+  </form>
+{% endblock %}

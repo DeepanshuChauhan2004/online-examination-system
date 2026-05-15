@@ -1,0 +1,12 @@
+<!-- templates/exam/student_exam_list.html -->
+
+<h2>Available Exams</h2>
+
+<ul>
+  {% for exam in exams %}
+    <li>
+      {{ exam.title }} - {{ exam.subject }}
+      <a href="{% url 'start_exam' exam.id %}">Start Exam</a>
+    </li>
+  {% endfor %}
+</ul>

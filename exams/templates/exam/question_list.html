@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Questions for Exam: {{ exam.title }}</h2>
+  <a href="{% url 'add_question' exam.id %}">Add New Question</a>
+  <ul>
+    {% for q in questions %}
+      <li>
+        {{ q.text }}<br>
+        A. {{ q.option_a }}<br>
+        B. {{ q.option_b }}<br>
+        C. {{ q.option_c }}<br>
+        D. {{ q.option_d }}<br>
+        Correct: {{ q.correct_option }}<br>
+        <a href="{% url 'edit_question' q.id %}">Edit</a> |
+        <a href="{% url 'delete_question' q.id %}">Delete</a>
+      </li>
+    {% empty %}
+      <li>No questions yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

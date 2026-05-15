@@ -1,0 +1,7 @@
+<!-- templates/exam/result.html -->
+
+<h2>Result for {{ exam.title }}</h2>
+
+<p><strong>Score:</strong> {{ score }} / {{ total }}</p>
+
+<a href="{% url 'student_exam_list' %}">Back to Exam List</a>

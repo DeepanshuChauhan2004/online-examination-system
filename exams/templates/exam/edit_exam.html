@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Edit Exam: {{ form.instance.title }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Update Exam</button>
+</form>
+<a href="{% url 'teacher_exams' %}">Back to Exams</a>
+{% endblock %}
